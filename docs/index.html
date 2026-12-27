@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casinha, o jogo</title>
+<meta name="description" content="Monte uma casinha em pixel art, invente os moradores e deixe a sua música tocando. De graça, para PC com Windows. Experimente aqui mesmo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casinha: monte um cantinho só seu">
+<meta property="og:description" content="Mexa nos móveis aqui mesmo e baixe de graça para PC com Windows.">
+<meta property="og:url" content="https://dalysoncarv.github.io/casinha/">
+<meta property="og:image" content="https://dalysoncarv.github.io/casinha/compartilhar.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2140">
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="ceu" aria-hidden="true"></canvas>
+
+<header>
+  <a class="marca" href="#topo"><img src="icone.png" alt="" width="36" height="36">Casinha</a>
+  <nav><a href="#moradores">Moradores</a><a href="#caju">Minijogo</a><a href="#mais">O jogo completo</a></nav>
+  <a class="bt cheio" href="#baixar">Baixar</a>
+</header>
+
+<main id="topo">
+  <section class="abre">
+    <div class="fala">
+      <h1>Monte uma casinha só sua</h1>
+      <p>Esta aqui já funciona: arraste os móveis, clique nos moradores e mude a hora do dia. No jogo tem muito mais, e é de graça para PC com Windows.</p>
+      <div class="acoes"><a class="bt cheio grande" data-baixar href="https://github.com/dalysoncarv/casinha/releases/latest/download/Casinha.exe">Baixar de graça</a><button class="bt" id="som" type="button" aria-pressed="false">Ligar a música</button></div>
+      <p class="mini" data-nota>102 MB, um arquivo só, sem instalar.</p>
+    </div>
+
+    <div class="sala">
+      <div class="palco"><canvas id="casa" role="img" aria-label="Sala em pixel art com móveis que dá para arrastar e dois moradores"></canvas>
+        <div id="barrinha" hidden><button type="button" id="girar">Girar</button><button type="button" id="cor">Trocar a cor</button><button type="button" id="guardar">Guardar</button></div>
+        <p id="espera">Arrumando a sala…</p>
+      </div>
+      <div class="mesa">
+        <label class="hora" for="hora"><span id="quando">Fim de tarde</span><input id="hora" type="range" min="0" max="24" step="0.1" value="17.4"></label>
+        <div class="abas" role="group" aria-label="O que mudar">
+          <button type="button" data-aba="moveis" aria-pressed="true">Móveis</button><button type="button" data-aba="pisos" aria-pressed="false">Piso</button><button type="button" data-aba="paredes" aria-pressed="false">Parede</button><button type="button" id="recomeca">Recomeçar</button>
+        </div>
+        <div id="bandeja" class="scroll"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="moradores" class="faixa">
+    <div class="lado">
+      <div class="estrado"><canvas id="retrato" width="64" height="64" role="img" aria-label="Morador animado"></canvas></div>
+      <div>
+        <h2>Quem vai morar aí?</h2>
+        <p id="quem">Esta é a Lia. Ela gosta de violão e de dançar no tapete.</p>
+        <div class="acoes"><button class="bt cheio" id="outro" type="button">Conhecer outro</button><button class="bt" id="chama" type="button">Chamar para a sala</button></div>
+        <p class="mini">No jogo você inventa os seus: corpo, pele, cabelo, rosto, roupa, chapéu e as cores de tudo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="caju" class="faixa">
+    <div class="lado inverso">
+      <div class="fliper"><canvas id="jogo" width="800" height="544" tabindex="0" role="img" aria-label="Minijogo Chuva de caju"></canvas>
+        <div id="capa"><p id="placar">Pegue os cajus com a cesta e fuja dos cactos. São 25 segundos.</p><button class="bt cheio" id="jogar" type="button">Jogar</button></div>
+      </div>
+      <div>
+        <h2>Chuva de caju</h2>
+        <p>Mova o mouse, deslize o dedo ou use as setas. Os cajus que você pega aqui liberam peças para a sala lá de cima.</p>
+        <ul id="premios"></ul>
+        <p class="mini">No jogo são quatro: Chuva de caju, Pescaria, Mudança e Memória, mais uma horta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mais" class="faixa">
+    <h2>Pode fechar. A casinha continua.</h2>
+    <div class="cofre">
+      <div>
+        <p>Fuxico é a moeda do jogo, uma florzinha de retalho. Você junta ouvindo música, jogando e fazendo missões. E junta também com o jogo fechado e o computador desligado.</p>
+        <label for="fora">Se você ficar fora por <b id="tempo">8 horas</b></label>
+        <input id="fora" type="range" min="1" max="168" value="8">
+      </div>
+      <p class="conta"><canvas id="flor" width="14" height="14" aria-hidden="true"></canvas><span><b id="ganho">88</b> fuxicos esperando</span></p>
+    </div>
+    <div class="cenas">
+      <figure><img src="imagens/pescaria.gif" width="644" height="488" loading="lazy" alt="Moradora pescando no píer"><figcaption><b>Pesque de noite e de dia.</b> Alguns peixes só aparecem em certos horários.</figcaption></figure>
+      <figure><img src="imagens/loja.png" width="1280" height="720" loading="lazy" alt="Loja do jogo com móveis e preços em fuxicos"><figcaption><b>Mais de 200 itens na loja.</b> Provar é de graça, e todo dia tem achados com desconto.</figcaption></figure>
+      <figure><img src="imagens/estudio.png" width="1280" height="720" loading="lazy" alt="Estúdio de noite, com luminária acesa e sofá roxo"><figcaption><b>Quarto, estúdio, sertão ou jardim.</b> Comece de uma casinha pronta ou do zero.</figcaption></figure>
+      <figure class="texto"><figcaption><b>A sua música.</b> O jogo conversa com o aplicativo do Spotify aberto no computador, com conta grátis ou Premium. Dá para tocar, pausar e pular sem sair da casinha.</figcaption></figure>
+      <figure class="texto"><figcaption><b>Em cima da área de trabalho.</b> No modo Flutuar ela vira uma miniatura que fica por perto enquanto você estuda ou trabalha.</figcaption></figure>
+      <figure class="texto"><figcaption><b>Seu progresso é seu.</b> Fica salvo no seu computador, com cópias de segurança. Atualizar o jogo não apaga nada.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="baixar" class="faixa fim">
+    <h2>A sua ainda está vazia</h2>
+    <p id="convite">Baixe, abra e comece a arrumar.</p>
+    <div class="acoes"><a class="bt cheio grande" data-baixar href="https://github.com/dalysoncarv/casinha/releases/latest/download/Casinha.exe">Baixar de graça</a></div>
+    <p class="mini" data-nota>102 MB, um arquivo só, sem instalar.</p>
+    <div class="duvidas">
+      <details><summary>O Windows mostrou um aviso azul. E agora?</summary><p>Ele aparece porque o jogo é independente e não tem assinatura digital paga. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Se quiser conferir antes, o código está aberto para leitura no <a href="https://github.com/dalysoncarv/casinha">GitHub</a>.</p></details>
+      <details><summary>Roda no meu computador?</summary><p>É feito para Windows 10 ou 11 de 64 bits. São desenhos em pixel, leves para a maioria dos computadores. Não tem versão para celular nem para Mac.</p></details>
+      <details><summary>É de graça mesmo?</summary><p>É. Não tem anúncio nem compra com dinheiro. Tudo na loja custa fuxicos, que você junta jogando.</p></details>
+      <details><summary>Preciso do Spotify?</summary><p>Não. Sem ele o jogo funciona igual, só sem mostrar a sua música.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><p>Casinha é um projeto pessoal, feito com Godot Engine. Sem ligação com o Spotify.</p><p><a href="https://github.com/dalysoncarv/casinha">Página no GitHub</a> <a href="https://github.com/dalysoncarv/casinha/blob/main/LEIA-ME.txt">Controles e dúvidas</a></p></footer>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script type="module" src="site.js"></script>
+</body>
+</html>

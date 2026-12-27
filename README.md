@@ -2,6 +2,8 @@
 
 Um cantinho em pixel art para montar, com moradores que você inventa e a sua música tocando.
 
+**[Experimente no navegador e baixe](https://dalysoncarv.github.io/casinha/)**
+
 ![A casinha no fim da tarde, com dois moradores](imagens/casinha.gif)
 
 ## O que dá para fazer
