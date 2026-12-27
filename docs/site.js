@@ -1,4 +1,5 @@
 import { Casa, Ceu, ANIMS, carrega, miniatura } from './casa.js';
+import { montaAjuda } from './ajudar.js';
 
 const $ = s => document.querySelector(s), todos = s => [...document.querySelectorAll(s)];
 const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -55,6 +56,7 @@ async function comeca() {
   const cascas = Object.keys(d.pos);
   await Promise.all(['moveis', 'moveis_dados', 'jogos', ...cascas, ...cascas.filter(c => c !== 'canto_media').map(c => c + '_dados')].map(n => pega(n)).concat([morador(0), morador(1)]));
   montaCaju(); montaRetrato();
+  montaAjuda(d, img, avisa, som).catch(e => console.error(e));
   casa = new Casa($('#casa'), d, img, som); casa.calma = calma;
   if (new URLSearchParams(location.search).has('teste')) window.casa = casa;
   casa.hora = hora;

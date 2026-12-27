@@ -24,7 +24,7 @@
 
 <header>
   <a class="marca" href="#topo"><img src="icone.png" alt="" width="36" height="36">Casinha</a>
-  <nav><a href="#moradores">Moradores</a><a href="#caju">Minijogo</a><a href="#mais">O jogo completo</a></nav>
+  <nav><a href="#moradores">Moradores</a><a href="#caju">Minijogo</a><a href="#mais">O jogo completo</a><a href="#ajudar">Ajudar</a></nav>
   <a class="bt cheio" href="#baixar">Baixar</a>
 </header>
 
@@ -98,11 +98,38 @@
     </div>
   </section>
 
+  <section id="ajudar" class="faixa">
+    <div class="lado">
+      <div>
+        <h2>Ajude a Casinha a chegar na Steam</h2>
+        <p>Para publicar um jogo lá, a Steam cobra uma taxa de US$&nbsp;100. Se você gostou da Casinha, qualquer valor ajuda. Ela continua grátis aqui, ajudando ou não.</p>
+        <p class="placa"><b id="juntou">R$ 0</b> <span id="alvo">de R$ 700</span></p>
+        <div id="barra" role="progressbar" aria-label="Quanto já juntamos" aria-valuemin="0" aria-valuemax="700" aria-valuenow="0"><div id="cheio"></div></div>
+        <div id="mobilia" aria-hidden="true"></div>
+        <p class="mini"><span id="como">A barra sobe conforme os Pix são conferidos.</span> A meta cobre a taxa, o imposto do cartão e a variação do dólar. O que passar vai para melhorias do jogo.</p>
+      </div>
+      <div class="pix">
+        <h3>Contribuir com Pix</h3>
+        <div class="valores" role="group" aria-label="Valor"><button type="button" data-valor="5">R$ 5</button><button type="button" data-valor="10" aria-pressed="true">R$ 10</button><button type="button" data-valor="20">R$ 20</button><button type="button" data-valor="50">R$ 50</button><label>Outro valor <input id="livre" inputmode="decimal" autocomplete="off" placeholder="R$"></label></div>
+        <p id="ruim" hidden>Escolha um valor a partir de R$ 1.</p>
+        <button class="bt cheio" id="gerar" type="button" hidden>Gerar Pix</button>
+        <div id="pronto" hidden>
+          <canvas id="qr" role="img" aria-label="QR Code do Pix"></canvas>
+          <button class="bt cheio" id="copiar" type="button">Copiar código Pix</button>
+          <p class="mini">Aponte a câmera do app do banco ou cole o código em Pix copia e cola.</p>
+          <div id="direto"><p>Ou use a chave Pix (email):</p><p class="chave"><span id="chave"></span><button type="button" id="copiachave">Copiar</button></p></div>
+        </div>
+        <p id="pago" hidden>Pix recebido. Muito obrigado! A Casinha está mais perto da Steam.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="baixar" class="faixa fim">
     <h2>A sua ainda está vazia</h2>
     <p id="convite">Baixe, abra e comece a arrumar.</p>
     <div class="acoes"><a class="bt cheio grande" data-baixar href="https://github.com/dalysoncarv/casinha/releases/latest/download/Casinha.exe">Baixar de graça</a></div>
     <p class="mini" data-nota>102 MB, um arquivo só, sem instalar.</p>
+    <p class="mini vaquinha">Gostou? <a href="#ajudar">Ajude a Casinha a chegar na Steam</a></p>
     <div class="duvidas">
       <details><summary>O Windows mostrou um aviso azul. E agora?</summary><p>Ele aparece porque o jogo é independente e não tem assinatura digital paga. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Se quiser conferir antes, o código está aberto para leitura no <a href="https://github.com/dalysoncarv/casinha">GitHub</a>.</p></details>
       <details><summary>Roda no meu computador?</summary><p>É feito para Windows 10 ou 11 de 64 bits. São desenhos em pixel, leves para a maioria dos computadores. Não tem versão para celular nem para Mac.</p></details>
