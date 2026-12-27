@@ -1,4 +1,4 @@
-# passa do limite de 100 MB do GitHub
+# passa do limite de 100 MB do GitHub: fica em Releases
 *.exe
 !fontes/jogo/testes/CasinhaFalso.exe
 .godot/
@@ -7,3 +7,4 @@ __pycache__/
 *.rgb
 *.log
 *.salvo
+*.zip

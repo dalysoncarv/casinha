@@ -36,7 +36,9 @@ Um cantinho em pixel art para montar, com moradores que você inventa e a sua m�
 
 ## Como jogar
 
-É para Windows. O jogo é um arquivo só, `Casinha.exe`, sem instalação. Ele passa do tamanho que o GitHub aceita dentro do repositório, por isso não está na lista de arquivos. Controles e dúvidas estão no [LEIA-ME.txt](LEIA-ME.txt).
+**[Baixar o Casinha.exe](https://github.com/dalysoncarv/casinha/releases/latest/download/Casinha.exe)** (Windows, 102 MB)
+
+É um arquivo só, sem instalação. Se o Windows mostrar um aviso azul, é porque o jogo não tem assinatura digital: clique em Mais informações e em Executar assim mesmo. Controles e dúvidas estão no [LEIA-ME.txt](LEIA-ME.txt).
 
 O progresso fica em `%LOCALAPPDATA%\Casinha`, separado do jogo. Trocar o `Casinha.exe` por um mais novo não mexe nele.
 
