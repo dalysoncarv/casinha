@@ -4,14 +4,14 @@ const REF = 'casinha-steam', MP = 'https://api.mercadopago.com/v1/payments', SIT
 let guardado = null, ate = 0;
 
 const mp = async (env, rota, opt = {}) => {
-  const r = await fetch(MP + rota, { ...opt, headers: { Authorization: `Bearer ${env.MP_TOKEN}`, 'Content-Type': 'application/json', ...opt.headers } });
-  if (!r.ok) throw new Error('Mercado Pago ' + r.status);
+  const r = await fetch(MP + rota, { ...opt, headers: { Authorization: `Bearer ${(env.MP_TOKEN || '').trim()}`, 'Content-Type': 'application/json', ...opt.headers } });
+  if (!r.ok) { const m = (await r.text()).slice(0, 400); console.log('MP respondeu ' + r.status + ' ' + m); throw new Error('MP ' + r.status); }
   return r.json();
 };
 
 async function total(env) {
   if (guardado !== null && Date.now() < ate) return guardado;
-  let soma = 0;
+  let soma = 0; const agora = Date.now();
   // a busca aceita janelas de menos de um ano
   for (let de = new Date(INICIO); de < Date.now();) {
     const fim = new Date(Math.min(de.getTime() + 300 * 864e5, Date.now()));
@@ -21,6 +21,7 @@ async function total(env) {
       for (const p of results) if (p.external_reference === REF && p.status === 'approved') soma += Math.round((p.transaction_amount - (p.transaction_amount_refunded || 0)) * 100);
       if (results.length < 50) break;
     }
+    if (fim.getTime() >= agora) break;
     de = new Date(fim.getTime() + 1);
   }
   guardado = soma / 100; ate = Date.now() + 15000;
