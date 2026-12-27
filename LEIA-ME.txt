@@ -1,0 +1,82 @@
+﻿CASINHA
+Um cantinho para montar, com moradores que você inventa e a sua música.
+
+COMO ABRIR
+  Dê dois cliques em Casinha.exe. É um arquivo só, não precisa instalar.
+  Se o Windows mostrar um aviso azul na primeira vez, é porque o jogo não tem
+  assinatura digital: clique em Mais informações e em Executar assim mesmo.
+
+COMO JOGAR
+  Decorar        clique numa peça da lista e depois na sala, ou arraste.
+                 Para mudar de lugar, arraste a peça. Clique nela para ver
+                 girar, trocar a cor, copiar e guardar na caixa.
+                 Piso, parede, tamanho da sala e casinhas prontas ficam nas abas.
+                 Peça nova é paga na hora em que você solta na sala. Dá para
+                 experimentar tudo antes, sem gastar.
+  Loja           móveis, roupas, cabelos, pisos, paredes, cômodos novos e
+                 melhorias. Todo dia tem quatro achados com desconto. Comprou
+                 sem querer? Em 15 minutos ela devolve tudo; depois, paga metade.
+  Moradores      corpo, pele, cabelo, rosto, roupa, extras e cores.
+                 O + cria outro morador. Surpresa sorteia com o que você já tem.
+                 Na sala, dá para clicar neles, arrastar e jogar para o alto.
+  Missões        três tarefas por dia, pedidos dos moradores, evento da semana e
+                 objetivos para muito tempo. Nada é obrigatório.
+  Atividades     Memória, Chuva de caju, Mudança, Pescaria e a horta.
+  Luz e clima    hora do dia, chuva, neve, pétalas, vaga-lumes e luz do teto.
+                 Abajur, vela e neon acendem e apagam com um clique (com o
+                 Decorar fechado). A luz deles aparece mais de noite.
+  Flutuar        a casinha vira uma miniatura por cima da área de trabalho.
+                 A casinha na barrinha de baixo traz a janela de volta.
+  Tudo é salvo sozinho.
+
+OS FUXICOS
+  Fuxico é a moeda da casinha: a florzinha de retalho no canto de cima.
+  Você junta ficando na casinha, ouvindo música (rende mais), jogando, fazendo
+  missões, colhendo a horta e também com o jogo fechado.
+  A janela não precisa estar na frente.
+  Com o jogo fechado: 10 por hora e mais meio por morador. As primeiras 12 horas
+  rendem inteiras, depois metade até 48 horas, e um quarto até 7 dias. Na Loja,
+  aba Casa, dá para melhorar. Vale com o computador desligado e sem internet.
+  Passou de 7 dias? Nada se perde, só para de juntar até você voltar.
+  Se o relógio do Windows for adiantado, o que veio a mais é devolvido quando ele
+  voltar ao normal.
+
+ATALHOS
+  D decorar   L loja   M missões   J atividades
+  R ou botão direito girar   Del guardar   Ctrl+D fazer outro igual
+  Ctrl+Z desfazer   Ctrl+Y refazer   Espaço tocar ou pausar   Roda do mouse zoom
+  F10 flutuar   F11 tela cheia   Esc cancelar ou fechar
+
+LIGAR O SPOTIFY
+  Na casinha, abra Música e clique em Conectar o Spotify. Só isso.
+  Ela vai direto ao aplicativo do Spotify deste computador e usa a conta que já
+  está nele. Funciona com conta grátis ou Premium. Na grátis, os anúncios e o
+  limite de pular músicas continuam valendo, como no próprio Spotify.
+  Escolha a música ou a playlist no Spotify: ela aparece na casinha na hora, e
+  dali você toca, pausa, pula, volta e muda o volume.
+  Nas próximas vezes a casinha já abre conectada.
+  Precisa do aplicativo do Spotify instalado. O Spotify aberto no navegador
+  não serve.
+
+  Minhas playlists: cole o link de uma playlist sua e ela vira um botão que abre
+  direto no Spotify. A casinha não consegue listar as suas playlists sozinha,
+  porque o Spotify só libera isso para quem faz cadastro de desenvolvedor.
+  Usa outro tocador? Em Música, clique em Acompanhar outro tocador.
+
+SE A MÚSICA NÃO APARECER
+  Spotify fechado                   aperte tocar na casinha que ela abre ele.
+  Nada tocando                      dê o play em alguma música no Spotify.
+  Sem o Spotify, o resto do jogo funciona igual.
+
+ONDE FICA SALVO
+  %LOCALAPPDATA%\Casinha (em Ajustes, botão Abrir a pasta).
+  Fica separado do jogo: para atualizar, é só trocar o Casinha.exe pelo novo.
+  O jogo guarda cópias sozinho: as 8 mais recentes, uma por dia dos últimos 14
+  dias e uma antes de cada atualização. Para voltar a uma delas: Ajustes,
+  Cópias de segurança. Se o arquivo estragar, ele se recupera por essas cópias.
+  Para levar para outro computador, copie essa pasta com o jogo fechado.
+  O progresso da primeira versão (%APPDATA%\Casinha) é copiado na primeira vez
+  que você abrir esta. O arquivo antigo continua lá, sem mudança.
+
+A ideia veio do Deskmates, mas desenhos, sons e código daqui foram feitos do zero.
+Feito com Godot Engine 4.8. Licenças na pasta licencas.

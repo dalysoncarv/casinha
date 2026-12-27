@@ -1,0 +1,9 @@
+﻿CASINHA: LICENÇAS
+
+Desenhos, sons e código do jogo foram feitos para este projeto, de uso pessoal.
+Nada foi copiado do Deskmates (a arte e o nome dele não são livres).
+
+Godot Engine 4.8, licença MIT ............ GODOT_LICENSE.txt
+Componentes de terceiros do motor ........ GODOT_TERCEIROS.txt
+
+As capas e os nomes das músicas vêm do Spotify na hora e não ficam no jogo.
