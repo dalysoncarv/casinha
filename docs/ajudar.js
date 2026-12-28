@@ -14,19 +14,20 @@ export async function montaAjuda(d, img, avisa, som) {
 
   const l = $('#mobilia');
   for (const t of MOVEIS) { const c = document.createElement('canvas'); miniatura(d, img, t, c); l.append(c); }
-  let total = -1;
+  let total = -1, piso = 0, leu = !conf.servico;
   const mostra = v => {
+    v = Math.max(v, piso);
     if (v === total) return;
-    if (total >= 0 && v > total) { som('premio'); avisa(`Chegou mais ${reais(v - total)} para a Casinha!`); }
+    if (leu && total >= 0 && v > total) { som('premio'); avisa(`Chegou mais ${reais(v - total)} para a Casinha!`); }
     total = v; const f = Math.min(v / conf.meta, 1);
-    $('#cheio').style.width = f * 100 + '%';
+    $('#cheio').style.width = v > 0 ? `max(26px, ${f * 100}%)` : '0';
     $('#juntou').textContent = reais(v); $('#alvo').textContent = v >= conf.meta ? `Meta de ${reais(conf.meta)} batida!` : `de ${reais(conf.meta)}`;
     const b = $('#barra'); b.setAttribute('aria-valuemax', conf.meta); b.setAttribute('aria-valuenow', Math.min(v, conf.meta)); b.setAttribute('aria-valuetext', `${reais(v)} de ${reais(conf.meta)}`);
     [...l.children].forEach((c, i) => c.classList.toggle('tem', f >= (i + 1) / MOVEIS.length - 1e-9));
   };
   mostra(conf.arrecadado);
   const pede = async (rota, opt) => { const r = await fetch(conf.servico + rota, opt); if (!r.ok) throw new Error(r.status); return r.json(); };
-  const conta = async () => { try { mostra(conf.arrecadado + (await pede('/meta')).total); } catch { /* tenta na próxima */ } };
+  const conta = async () => { try { mostra(conf.arrecadado + (await pede('/meta')).total); leu = true; } catch { /* tenta na próxima */ } };
 
   $('#como').textContent = auto ? 'A barra sobe sozinha, segundos depois de cada Pix.' : 'A barra sobe conforme os Pix são conferidos.';
   const pronto = c => { codigo = c; desenhaQr($('#qr'), c); $('#pronto').hidden = false; $('#gerar').hidden = true; };
@@ -42,13 +43,15 @@ export async function montaAjuda(d, img, avisa, som) {
 
   $('#gerar').addEventListener('click', async e => {
     const b = e.currentTarget, minha = vez; b.disabled = true; b.textContent = 'Gerando…';
+    if (!leu) await conta();
+    const antes = total;
     try {
       const p = await pede('/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ valor }) });
       if (minha !== vez) return;
       pronto(p.codigo); const ate = Date.now() + 30 * 60e3;
       vigia = setInterval(async () => {
         if (Date.now() > ate) { clearInterval(vigia); return; }
-        try { if ((await pede('/pix?id=' + p.id)).pago && minha === vez) { clearInterval(vigia); $('#pronto').hidden = true; $('#pago').hidden = false; conta(); } } catch { /* tenta de novo */ }
+        try { if ((await pede('/pix?id=' + p.id)).pago && minha === vez) { clearInterval(vigia); $('#pronto').hidden = true; $('#pago').hidden = false; piso = Math.max(piso, antes + valor); leu = true; mostra(piso); conta(); } } catch { /* tenta de novo */ }
       }, 5000);
     } catch { if (minha === vez) { muda(); avisa('Não deu para gerar o Pix agora. Tente de novo daqui a pouco.'); } }
   });
